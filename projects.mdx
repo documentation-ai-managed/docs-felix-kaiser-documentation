@@ -1,0 +1,142 @@
+---
+title: Projects
+description: Showcase of Felix Kaiser's notable projects and work examples
+---
+
+## Featured Projects
+
+Felix Kaiser has worked on several innovative projects during his career in Zurich, Switzerland. These projects demonstrate his expertise in web development and software engineering.
+
+<Columns cols={3}>
+  <Card title="Web Applications" icon="globe" href="#web-apps">
+    Modern web applications built with latest technologies.
+  </Card>
+  <Card title="Mobile Apps" icon="smartphone" href="#mobile-apps">
+    Mobile solutions for various platforms.
+  </Card>
+  <Card title="Open Source" icon="github" href="#open-source">
+    Contributions to open-source community projects.
+  </Card>
+</Columns>
+
+## Project Portfolio
+
+Explore Felix's diverse portfolio of work, from web applications to mobile solutions.
+
+<Tabs>
+  <Tab title="Recent Work" icon="clock">
+    Latest projects completed in the past year, focusing on modern web technologies.
+  </Tab>
+  <Tab title="Client Projects" icon="users">
+    Commercial projects developed for clients in Zurich and beyond.
+  </Tab>
+  <Tab title="Personal Projects" icon="user">
+    Independent projects that showcase creative problem-solving.
+  </Tab>
+</Tabs>
+
+<Steps>
+  <Step title="Planning" icon="target">
+    Define project requirements and technical specifications.
+  </Step>
+  <Step title="Development" icon="code">
+    Implement solutions using modern development practices.
+  </Step>
+  <Step title="Testing" icon="check-circle">
+    Thoroughly test applications for quality and performance.
+  </Step>
+  <Step title="Deployment" icon="rocket">
+    Deploy projects and monitor for successful operation.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,TypeScript">
+  ```javascript
+// Example of a project component
+function ProjectCard({ title, description, tech }) {
+  return (
+    <div className="project-card">
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <div className="tech-stack">{tech.join(', ')}</div>
+    </div>
+  );
+}
+
+// Usage
+const felixProject = {
+  title: 'Zurich Web App',
+  description: 'Modern web application for local businesses',
+  tech: ['React', 'Node.js', 'MongoDB']
+};
+  ```
+  ```typescript
+// TypeScript version with interfaces
+interface Project {
+  title: string;
+  description: string;
+  tech: string[];
+}
+
+const felixProject: Project = {
+  title: 'Zurich Web App',
+  description: 'Modern web application for local businesses',
+  tech: ['React', 'Node.js', 'MongoDB']
+};
+
+function ProjectCard(props: Project) {
+  return (
+    <div className="project-card">
+      <h3>{props.title}</h3>
+      <p>{props.description}</p>
+      <div className="tech-stack">{props.tech.join(', ')}</div>
+    </div>
+  );
+}
+  ```
+</CodeGroup>
+
+<Callout kind="success">Felix's projects have received positive feedback from clients and users in the Zurich area.</Callout>
+
+<Expandable title="Technical Stack" default-open="false">
+  Felix commonly uses technologies like React, Node.js, TypeScript, and various cloud services for his projects.
+</Expandable>
+
+<Expandable title="Project Methodology" default-open="false">
+  Projects follow agile development practices with regular client communication and iterative improvements.
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Web Development" default-open="false">
+    Focus on responsive, user-friendly web applications using modern frameworks.
+  </Expandable>
+  <Expandable title="Mobile Development" default-open="false">
+    Cross-platform mobile applications with native performance.
+  </Expandable>
+  <Expandable title="API Development" default-open="false">
+    RESTful APIs and microservices for scalable applications.
+  </Expandable>
+</ExpandableGroup>
+
+```mermaid
+graph LR
+    A[Felix Projects] --> B[Web Apps]
+    A --> C[Mobile Apps]
+    A --> D[Open Source]
+    B --> E[React]
+    B --> F[Node.js]
+    C --> G[React Native]
+    D --> H[GitHub]
+```
+
+## Impact and Recognition
+
+Felix's work has made a positive impact on the Zurich tech community and beyond. His projects often incorporate innovative solutions to real-world problems.
+
+| Project Type | Examples | Technologies |
+|--------------|----------|--------------|
+| Web Apps | E-commerce sites, dashboards | React, Vue.js |
+| Mobile Apps | Productivity tools, social apps | React Native, Flutter |
+| APIs | Data services, integrations | Node.js, Express |
+
+Felix continues to work on exciting projects that push the boundaries of web and mobile development in Switzerland.

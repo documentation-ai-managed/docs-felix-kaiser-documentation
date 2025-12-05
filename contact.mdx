@@ -1,0 +1,142 @@
+---
+title: Contact
+description: How to get in touch with Felix Kaiser for professional inquiries
+---
+
+## Contact Information
+
+Felix Kaiser is available for professional inquiries and collaborations. Based in Zurich, Switzerland, he welcomes opportunities to discuss projects and partnerships.
+
+<Columns cols={2}>
+  <Card title="Email" icon="mail" href="mailto:felix@felixkaiser.com">
+    Send an email for direct communication.
+  </Card>
+  <Card title="LinkedIn" icon="linkedin" href="https://linkedin.com/in/felixkaiser">
+    Connect professionally on LinkedIn.
+  </Card>
+</Columns>
+
+## Communication Channels
+
+Multiple ways to reach Felix for different types of inquiries.
+
+<Tabs>
+  <Tab title="Professional" icon="briefcase">
+    For work-related discussions, projects, and collaborations.
+  </Tab>
+  <Tab title="Personal" icon="user">
+    For personal connections and networking in Zurich.
+  </Tab>
+  <Tab title="Media" icon="camera">
+    For press inquiries and media opportunities.
+  </Tab>
+</Tabs>
+
+<Steps>
+  <Step title="Choose Method" icon="message-square">
+    Select the appropriate communication channel for your inquiry.
+  </Step>
+  <Step title="Prepare Message" icon="edit">
+    Write a clear, concise message with relevant details.
+  </Step>
+  <Step title="Send Contact" icon="send">
+    Submit your message through the chosen channel.
+  </Step>
+  <Step title="Follow Up" icon="refresh-cw">
+    If needed, follow up after a reasonable time period.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Contact Form,API Call">
+  ```html
+<!-- Example contact form -->
+<form action="/contact" method="post">
+  <label for="name">Name:</label>
+  <input type="text" id="name" name="name" required />
+  
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email" required />
+  
+  <label for="message">Message:</label>
+  <textarea id="message" name="message" required></textarea>
+  
+  <button type="submit">Send Message</button>
+</form>
+  ```
+  ```javascript
+// Example API call for contact
+async function sendContactMessage(messageData) {
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(messageData),
+    });
+    
+    if (response.ok) {
+      console.log('Message sent successfully');
+    } else {
+      throw new Error('Failed to send message');
+    }
+  } catch (error) {
+    console.error('Error sending message:', error);
+  }
+}
+
+// Usage
+const contactMessage = {
+  name: 'John Doe',
+  email: 'john@example.com',
+  message: 'Interested in collaboration'
+};
+
+sendContactMessage(contactMessage);
+  ```
+</CodeGroup>
+
+<Callout kind="info">Felix typically responds to professional inquiries within 2-3 business days.</Callout>
+
+<Expandable title="Email Guidelines" default-open="false">
+  When emailing Felix, include a clear subject line and provide context about your inquiry. Professional and concise messages receive priority responses.
+</Expandable>
+
+<Expandable title="Meeting Requests" default-open="false">
+  For in-person or virtual meetings, provide several time options and specify the purpose of the meeting to ensure productive discussions.
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Response Times" default-open="false">
+    Professional emails are typically answered within 48 hours. Personal inquiries may take longer.
+  </Expandable>
+  <Expandable title="Language" default-open="false">
+    Felix communicates in English and German. Please specify your preferred language.
+  </Expandable>
+  <Expandable title="Confidentiality" default-open="false">
+    All communications are treated with professional confidentiality.
+  </Expandable>
+</ExpandableGroup>
+
+```mermaid
+graph TD
+    A[Contact Felix] --> B{Inquiry Type}
+    B -->|Professional| C[Email/LinkedIn]
+    B -->|Personal| D[Social Media]
+    B -->|Media| E[Press Email]
+    C --> F[Response within 48h]
+    D --> G[Response within 1 week]
+    E --> H[Response within 24h]
+```
+
+## Office Location
+
+Felix's primary location is in Zurich, Switzerland. He is available for local meetings and can accommodate virtual meetings for international contacts.
+
+| Contact Method | Details | Response Time |
+|---------------|---------|---------------|
+| Email | felix@felixkaiser.com | 2-3 days |
+| LinkedIn | linkedin.com/in/felixkaiser | 1-2 days |
+| Phone | Available upon request | Immediate |
+
+Felix looks forward to hearing from you and exploring potential collaborations in the Zurich area.

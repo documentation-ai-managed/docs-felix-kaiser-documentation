@@ -1,0 +1,84 @@
+{
+  "name": "Felix Kaiser Documentation",
+  "initialRoute": "introduction",
+  "colors": {
+    "light": {
+      "brand": "#348ab2",
+      "heading": "#1a1a1a",
+      "text": "#374151"
+    },
+    "dark": {
+      "brand": "#5ba3c7",
+      "heading": "#f2f2f2",
+      "text": "#c1c1c1"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "icon": "book",
+        "groups": [
+          {
+            "group": "About Felix",
+            "icon": "user",
+            "pages": [
+              {
+                "title": "Introduction",
+                "path": "introduction",
+                "icon": "star"
+              },
+              {
+                "title": "Biography",
+                "path": "biography",
+                "icon": "user"
+              }
+            ]
+          },
+          {
+            "group": "Work & Projects",
+            "icon": "code",
+            "pages": [
+              {
+                "title": "Projects",
+                "path": "projects",
+                "icon": "code"
+              },
+              {
+                "title": "Contact",
+                "path": "contact",
+                "icon": "mail"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "icon": "code",
+        "groups": [
+          {
+            "group": "Endpoints",
+            "icon": "terminal",
+            "openapi": "openapi.yaml"
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "icon": "clock",
+        "pages": [
+          {
+            "title": "Release History",
+            "path": "changelog",
+            "icon": "history"
+          }
+        ]
+      }
+    ]
+  },
+  "seo": {
+    "robots:index": true,
+    "robots:follow": true
+  }
+}

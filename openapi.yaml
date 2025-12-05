@@ -1,0 +1,237 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: Felix Kaiser API
+  license:
+    name: MIT
+servers:
+  - url: http://felixkaiser.com/api/v1
+paths:
+  /bio:
+    get:
+      summary: Retrieve Felix Kaiser's biography information including background, education, and career details from Zurich, Switzerland. This endpoint provides comprehensive personal and professional information about Felix Kaiser, covering his life experiences, educational qualifications, and work history in the tech industry.
+      operationId: getBio
+      parameters:
+        - name: include
+          in: query
+          description: Specify which sections to include in the response
+          required: false
+          schema:
+            type: string
+            enum: [education, career, personal]
+      responses:
+        200:
+          description: Successful response with biography data
+          headers:
+            x-last-updated:
+              description: When the biography was last updated
+              schema:
+                type: string
+                format: date-time
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bio'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Update Felix Kaiser's biography information with new details about his life and work in Zurich. This endpoint allows authorized updates to personal and professional information, including education updates, career milestones, and current projects.
+      operationId: updateBio
+      responses:
+        201:
+          description: Biography updated successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /projects:
+    get:
+      summary: List all of Felix Kaiser's notable projects and work examples from his career in Zurich. This endpoint returns a comprehensive collection of projects, including web applications, mobile solutions, and open-source contributions that showcase his technical expertise and professional achievements.
+      operationId: listProjects
+      parameters:
+        - name: category
+          in: query
+          description: Filter projects by category
+          required: false
+          schema:
+            type: string
+            enum: [web, mobile, opensource]
+      responses:
+        200:
+          description: Successful response with projects list
+          headers:
+            x-total-count:
+              description: Total number of projects available
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Projects'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Add a new project to Felix Kaiser's portfolio showcasing his latest work. This endpoint creates new project entries with details about technologies used, project scope, and outcomes achieved during development in the Zurich tech ecosystem.
+      operationId: createProject
+      responses:
+        201:
+          description: Project added successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /contact:
+    get:
+      summary: Retrieve Felix Kaiser's contact information and preferred communication methods. This endpoint provides various ways to reach Felix for professional inquiries, including email addresses, social media profiles, and contact preferences for networking and collaboration opportunities in Zurich.
+      operationId: getContact
+      responses:
+        200:
+          description: Successful response with contact information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Send a contact message to Felix Kaiser for professional communications. This endpoint processes inquiries, collaboration requests, and networking messages, routing them appropriately based on the message type and ensuring timely responses from Zurich.
+      operationId: sendContactMessage
+      responses:
+        201:
+          description: Message sent successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /posts:
+    get:
+      summary: Retrieve blog posts and articles written by Felix Kaiser about technology and life in Zurich. This endpoint provides access to published content covering web development insights, Swiss tech industry updates, and personal reflections on professional growth and community involvement.
+      operationId: listPosts
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of posts to return
+          required: false
+          schema:
+            type: integer
+            format: int32
+            maximum: 100
+      responses:
+        200:
+          description: Successful response with posts list
+          headers:
+            x-next:
+              description: Link to next page of posts
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Posts'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Bio:
+      required:
+        - name
+        - location
+      properties:
+        name:
+          type: string
+        location:
+          type: string
+        education:
+          type: string
+        career:
+          type: string
+        interests:
+          type: array
+          items:
+            type: string
+    Project:
+      required:
+        - title
+        - description
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        technologies:
+          type: array
+          items:
+            type: string
+        category:
+          type: string
+    Projects:
+      type: array
+      items:
+        $ref: '#/components/schemas/Project'
+    Contact:
+      required:
+        - email
+        - location
+      properties:
+        email:
+          type: string
+        phone:
+          type: string
+        linkedin:
+          type: string
+        location:
+          type: string
+    Post:
+      required:
+        - title
+        - content
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        published_date:
+          type: string
+          format: date
+        tags:
+          type: array
+          items:
+            type: string
+    Posts:
+      type: array
+      items:
+        $ref: '#/components/schemas/Post'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
